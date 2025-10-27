@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const { authenticateToken, handle404Error, csrfProtection, checkApiAccess } = require("../middlewares");
+const { authenticateToken, handle404Error, csrfProtection, checkApiAccess, basicAuth } = require("../middlewares");
 const { studentsRoutes } = require("../modules/students/sudents-router.js");
 const { authRoutes } = require("../modules/auth/auth-router.js");
 const { rpRoutes } = require("../modules/roles-and-permissions/rp-router.js");
@@ -16,6 +16,10 @@ const { sectionRoutes } = require("../modules/sections/section-router.js");
 const { departmentRoutes } = require("../modules/departments/department-router.js");
 const { handleGetDashboardData } = require("../modules/dashboard/dashboard-controller.js");
 const { accessControlRoutes } = require("../modules/access-control/access-control-router.js");
+const { handleGetStudentDetail } = require("../modules/students/students-controller.js");
+
+// Service endpoints for internal API calls (basic authentication required)
+router.get("/service/students/:id", basicAuth, handleGetStudentDetail);
 
 router.get("/teachers", authenticateToken, csrfProtection, checkApiAccess, handleGetAllTeachers);
 router.get("/dashboard", authenticateToken, csrfProtection, checkApiAccess, handleGetDashboardData);
