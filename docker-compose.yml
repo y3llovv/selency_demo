@@ -44,6 +44,8 @@ services:
       COOKIE_DOMAIN: localhost
       MAIL_FROM_USER: noreply@school-admin.com
       RESEND_API_KEY: your_resend_api_key_here
+      SERVICE_AUTH_USERNAME: service_user
+      SERVICE_AUTH_PASSWORD: service_pass123
     ports:
       - "5007:5007"
     depends_on:
@@ -71,6 +73,23 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
+
+  go-service:
+    build:
+      context: ./go-service
+      dockerfile: Dockerfile
+    container_name: school_admin_go_service
+    environment:
+      PORT: 8080
+      BACKEND_URL: http://backend:5007
+      SERVICE_AUTH_USERNAME: service_user
+      SERVICE_AUTH_PASSWORD: service_pass123
+    ports:
+      - "8080:8080"
+    depends_on:
+      - backend
+    networks:
+      - school_network
 
 volumes:
   postgres_data:
